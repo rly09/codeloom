@@ -1,0 +1,127 @@
+{
+  "name": "codeloom-rly09",
+  "displayName": "CodeLoom Explorer",
+  "description": "Interactive knowledge graph and architecture explorer for your codebase.",
+  "version": "0.1.0",
+  "publisher": "rly09",
+  "icon": "resources/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rly09/codeloom.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:codeloom.openGraph",
+    "onCommand:codeloom.analyzeProject",
+    "onCommand:codeloom.showArchitecture",
+    "onCommand:codeloom.findCircularDependencies",
+    "onCommand:codeloom.detectDeadCode",
+    "onCommand:codeloom.openDashboard"
+  ],
+  "main": "./dist/extension/main.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeloom.openGraph",
+        "title": "CodeLoom: Open Knowledge Graph",
+        "category": "CodeLoom"
+      },
+      {
+        "command": "codeloom.analyzeProject",
+        "title": "CodeLoom: Analyze Project",
+        "category": "CodeLoom"
+      },
+      {
+        "command": "codeloom.showArchitecture",
+        "title": "CodeLoom: Show Architecture",
+        "category": "CodeLoom"
+      },
+      {
+        "command": "codeloom.findCircularDependencies",
+        "title": "CodeLoom: Find Circular Dependencies",
+        "category": "CodeLoom"
+      },
+      {
+        "command": "codeloom.detectDeadCode",
+        "title": "CodeLoom: Detect Dead Code",
+        "category": "CodeLoom"
+      },
+      {
+        "command": "codeloom.openDashboard",
+        "title": "CodeLoom: Open Dashboard",
+        "category": "CodeLoom"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeloom-explorer",
+          "title": "CodeLoom",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "codeloom-explorer": [
+        {
+          "id": "codeloom-overview",
+          "name": "Overview",
+          "type": "tree"
+        },
+        {
+          "id": "codeloom-stats",
+          "name": "Repository Stats",
+          "type": "tree"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "npm run compile:parsers && npm run compile:extension && npm run compile:webview",
+    "compile:parsers": "node scripts/copy-parsers.mjs",
+    "compile:extension": "esbuild extension/main.ts --bundle --outfile=dist/extension/main.js --external:vscode --format=cjs --platform=node",
+    "compile:webview": "vite build webview",
+    "watch": "concurrently \"npm run watch:extension\" \"npm run watch:webview\"",
+    "watch:extension": "esbuild extension/main.ts --bundle --outfile=dist/extension/main.js --external:vscode --format=cjs --platform=node --watch",
+    "watch:webview": "vite webview --host",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/dagre": "^0.7.54",
+    "@types/node": "20.x",
+    "@types/react": "^18.2.15",
+    "@types/react-dom": "^18.2.7",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "@vitejs/plugin-react": "^4.0.3",
+    "concurrently": "^8.2.0",
+    "esbuild": "^0.28.1",
+    "eslint": "^8.45.0",
+    "typescript": "^5.1.6",
+    "vite": "^8.0.16"
+  },
+  "dependencies": {
+    "autoprefixer": "^10.4.14",
+    "clsx": "^1.2.1",
+    "dagre": "^0.8.5",
+    "lucide-react": "^0.263.1",
+    "postcss": "^8.4.24",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "reactflow": "^11.7.4",
+    "tailwind-merge": "^1.13.2",
+    "tailwindcss": "^3.3.2",
+    "tree-sitter-javascript": "^0.20.1",
+    "tree-sitter-python": "^0.20.4",
+    "tree-sitter-typescript": "^0.20.2",
+    "web-tree-sitter": "^0.20.8"
+  }
+}
