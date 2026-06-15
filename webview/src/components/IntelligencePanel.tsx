@@ -9,9 +9,11 @@ interface IntelligencePanelProps {
   edges: Edge[];
   intelligence?: GraphIntelligence;
   onSelectNode?: (id: string) => void;
+  onAnalyzeImpact?: () => void;
+  isAnalyzingImpact?: boolean;
 }
 
-const IntelligencePanel: React.FC<IntelligencePanelProps> = ({ selectedNode, nodes, edges, intelligence, onSelectNode }) => {
+const IntelligencePanel: React.FC<IntelligencePanelProps> = ({ selectedNode, nodes, edges, intelligence, onSelectNode, onAnalyzeImpact, isAnalyzingImpact }) => {
   if (!selectedNode) {
     return (
       <div className="h-full flex flex-col items-center justify-center text-center p-8 bg-[#050505]">
@@ -144,7 +146,12 @@ const IntelligencePanel: React.FC<IntelligencePanelProps> = ({ selectedNode, nod
 
       </div>
 
-      <div className="p-6 border-t border-white/5">
+      <div className="p-6 border-t border-white/5 space-y-3">
+        <button 
+          onClick={onAnalyzeImpact}
+          className={`w-full py-3 px-4 ${isAnalyzingImpact ? 'bg-amber-500 hover:bg-amber-400 text-black' : 'bg-zinc-900 hover:bg-zinc-800 text-white'} text-[10px] font-bold uppercase tracking-[0.2em] transition-colors active:scale-[0.98]`}>
+          {isAnalyzingImpact ? 'Clear Impact Analysis' : 'Analyze Blast Radius'}
+        </button>
         <button 
           onClick={() => {
             // @ts-ignore

@@ -2,7 +2,7 @@
   "name": "codeloom-rly09",
   "displayName": "CodeLoom Explorer",
   "description": "Interactive knowledge graph and architecture explorer for your codebase.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "rly09",
   "icon": "resources/icon.png",
   "repository": {
@@ -105,6 +105,7 @@
     "concurrently": "^8.2.0",
     "esbuild": "^0.28.1",
     "eslint": "^8.45.0",
+    "svg2img": "^1.0.0-beta.2",
     "typescript": "^5.1.6",
     "vite": "^8.0.16"
   },

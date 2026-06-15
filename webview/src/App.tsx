@@ -19,8 +19,25 @@ const App: React.FC = () => {
   const [viewMode, setViewMode] = useState<ViewMode>('graph');
   const [showSearch, setShowSearch] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [blastRadiusNodeId, setBlastRadiusNodeId] = useState<string | null>(null);
 
   const selectedNode = nodes.find(n => n.id === selectedNodeId);
+
+  const computeBlastRadius = (startNodeId: string) => {
+    const visited = new Set<string>();
+    const queue = [startNodeId];
+    while (queue.length > 0) {
+      const current = queue.shift()!;
+      if (!visited.has(current)) {
+        visited.add(current);
+        const dependents = edges.filter(e => e.target === current).map(e => e.source);
+        queue.push(...dependents);
+      }
+    }
+    return visited;
+  };
+
+  const activeNodes = blastRadiusNodeId ? computeBlastRadius(blastRadiusNodeId) : null;
 
   React.useEffect(() => {
     if (!lastCommand) return;
@@ -133,8 +150,21 @@ const App: React.FC = () => {
             </div>
           ) : viewMode === 'graph' ? (
             <GraphCanvas 
-              nodes={nodes.filter(n => !searchQuery || n.data.label.toLowerCase().includes(searchQuery.toLowerCase()))} 
-              edges={edges} 
+              nodes={nodes
+                .filter(n => !searchQuery || n.data.label.toLowerCase().includes(searchQuery.toLowerCase()))
+                .map(n => {
+                  if (activeNodes && !activeNodes.has(n.id)) {
+                    return { ...n, style: { ...n.style, opacity: 0.1, transition: 'opacity 0.3s' } };
+                  }
+                  return { ...n, style: { ...n.style, opacity: 1, transition: 'opacity 0.3s' } };
+                })
+              } 
+              edges={edges.map(e => {
+                if (activeNodes && (!activeNodes.has(e.source) || !activeNodes.has(e.target))) {
+                  return { ...e, style: { ...e.style, opacity: 0.1, transition: 'opacity 0.3s' } };
+                }
+                return { ...e, animated: activeNodes ? true : e.animated, style: { ...e.style, opacity: 1, stroke: activeNodes ? '#fff' : undefined, transition: 'opacity 0.3s' } };
+              })}
               onNodesChange={onNodesChange} 
               onEdgesChange={onEdgesChange}
               onNodeClick={(_, node) => setSelectedNodeId(node.id)}
@@ -163,6 +193,8 @@ const App: React.FC = () => {
             edges={edges}
             intelligence={intelligence}
             onSelectNode={(id) => setSelectedNodeId(id)}
+            onAnalyzeImpact={() => setBlastRadiusNodeId(blastRadiusNodeId === selectedNodeId ? null : selectedNodeId)}
+            isAnalyzingImpact={blastRadiusNodeId === selectedNodeId}
           />
         </aside>
       )}
