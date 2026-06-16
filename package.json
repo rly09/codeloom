@@ -2,7 +2,7 @@
   "name": "codeloom-rly09",
   "displayName": "CodeLoom Explorer",
   "description": "Interactive knowledge graph and architecture explorer for your codebase.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "rly09",
   "icon": "resources/icon.png",
   "repository": {
@@ -16,6 +16,7 @@
     "Other"
   ],
   "activationEvents": [
+    "onStartupFinished",
     "onCommand:codeloom.openGraph",
     "onCommand:codeloom.analyzeProject",
     "onCommand:codeloom.showArchitecture",

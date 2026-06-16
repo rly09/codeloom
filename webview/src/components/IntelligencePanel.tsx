@@ -1,6 +1,6 @@
 import React from 'react';
 import { Node, Edge } from 'reactflow';
-import { Zap, Info, ArrowUpRight, ArrowDownLeft, FileText, BarChart3, ExternalLink } from 'lucide-react';
+import { Info, ArrowUpRight, ArrowDownLeft } from 'lucide-react';
 import { GraphIntelligence } from '../hooks/useAtlasGraph';
 
 interface IntelligencePanelProps {
@@ -36,7 +36,7 @@ const IntelligencePanel: React.FC<IntelligencePanelProps> = ({ selectedNode, nod
     .filter(Boolean) as Node[];
 
   const getPurpose = (node: Node) => {
-    const label = node.data.label.toLowerCase();
+    const label = (node.data?.label || '').toLowerCase();
     if (label.includes('component') || label.endsWith('.tsx')) return 'UI Component for rendering views.';
     if (label.includes('service')) return 'Business logic provider for core domain operations.';
     if (label.includes('hook')) return 'Reusable stateful logic for React components.';
@@ -48,8 +48,8 @@ const IntelligencePanel: React.FC<IntelligencePanelProps> = ({ selectedNode, nod
   const complexityScore = (selectedNode.data.metadata?.symbols?.length || 0) * 5 + (dependencies.length * 10);
   const normalizedComplexity = Math.min(100, complexityScore || 25);
 
-  const isDeadCode = intelligence?.deadCode.includes(selectedNode.id);
-  const isCycle = intelligence?.cycles.some(cycle => cycle.includes(selectedNode.id));
+  const isDeadCode = intelligence ? intelligence.deadCode.includes(selectedNode.id) : false;
+  const isCycle = intelligence ? intelligence.cycles.some(cycle => cycle.includes(selectedNode.id)) : false;
 
   return (
     <div className="flex flex-col h-full bg-[#050505] border-l border-white/5 animate-in slide-in-from-right duration-300">

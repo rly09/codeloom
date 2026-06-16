@@ -113,6 +113,18 @@ export async function activate(context: vscode.ExtensionContext) {
             showGraph('codeloom.openDashboard');
         })
     );
+
+    // Show notification when a workspace is opened
+    if (vscode.workspace.workspaceFolders && vscode.workspace.workspaceFolders.length > 0) {
+        vscode.window.showInformationMessage(
+            'CodeLoom is ready! Would you like to analyze this project architecture?',
+            'Analyze Project'
+        ).then(selection => {
+            if (selection === 'Analyze Project') {
+                vscode.commands.executeCommand('codeloom.analyzeProject');
+            }
+        });
+    }
 }
 
 class CodeLoomPanel {
